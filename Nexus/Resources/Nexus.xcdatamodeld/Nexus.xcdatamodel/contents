@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="21817" systemVersion="22G91" minimumToolsVersion="Xcode 13.0" macOSVersion="13.5" iOSVersion="15.0">
+    <entity name="Contact" representedClassName="Contact" syncable="YES" codeGenerationType="class">
+        <attribute name="company" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID"/>
+        <attribute name="linkedInURL" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="photoURL" optional="YES" attributeType="String"/>
+        <attribute name="role" optional="YES" attributeType="String"/>
+        <relationship name="interactions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Interaction" inverseName="contact" inverseEntity="Interaction"/>
+    </entity>
+    <entity name="Event" representedClassName="Event" syncable="YES" codeGenerationType="class">
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID"/>
+        <attribute name="location" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <relationship name="interactions" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Interaction" inverseName="event" inverseEntity="Interaction"/>
+    </entity>
+    <entity name="FollowUp" representedClassName="FollowUp" syncable="YES" codeGenerationType="class">
+        <attribute name="dueDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="status" optional="YES" attributeType="String"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <relationship name="interaction" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Interaction" inverseName="followUp" inverseEntity="Interaction"/>
+    </entity>
+    <entity name="Interaction" representedClassName="Interaction" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID"/>
+        <attribute name="tags" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String]"/>
+        <attribute name="textNotes" optional="YES" attributeType="String"/>
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="voiceMemoURL" optional="YES" attributeType="String"/>
+        <relationship name="contact" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Contact" inverseName="interactions" inverseEntity="Contact"/>
+        <relationship name="event" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Event" inverseName="interactions" inverseEntity="Event"/>
+        <relationship name="followUp" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="FollowUp" inverseName="interaction" inverseEntity="FollowUp"/>
+    </entity>
+    <elements>
+        <element name="Contact" positionX="-9" positionY="-18" width="128" height="208"/>
+        <element name="Event" positionX="261" positionY="9" width="128" height="135"/>
+        <element name="FollowUp" positionX="252" positionY="-297" width="128" height="135"/>
+        <element name="Interaction" positionX="261" positionY="-162" width="128" height="165"/>
+    </elements>
+</model>

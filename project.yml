@@ -1,0 +1,27 @@
+name: Nexus
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: 16.0
+targets:
+  Nexus:
+    type: application
+    platform: iOS
+    sources:
+      - path: Nexus
+    info:
+      path: Nexus/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSCameraUsageDescription: "Nexus needs camera access to scan business cards and badges."
+        NSMicrophoneUsageDescription: "Nexus needs microphone access to record voice memos for interactions."
+        NSSpeechRecognitionUsageDescription: "Nexus needs speech recognition to transcribe your voice memos."
+        NSCalendarsUsageDescription: "Nexus needs calendar access to automatically detect events."
+    settings:
+      CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: ""
+      ENABLE_PREVIEWS: YES
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
